@@ -604,3 +604,15 @@ nav a{font-weight:500}
 .sch-page .doc-source{margin-top:34px;font-size:14px;color:#8fa6b6}
 @media (max-width:980px){.sch-hero{grid-template-columns:1fr;gap:44px}.sch-diff,.sch-tiles,.sch-steps{grid-template-columns:1fr 1fr}.sch-cta{grid-template-columns:1fr;text-align:left}}
 @media (max-width:600px){.sch-page{padding:120px 16px 80px}.sch-diff,.sch-tiles,.sch-steps{grid-template-columns:1fr}.sch-ctx dl div{grid-template-columns:1fr;gap:2px}.sch-band{margin-top:72px}.sch-cta{padding:26px 22px}}
+
+/* header stays on screen so "Talk to us" is always one click away */
+html{scroll-padding-top:90px}
+.site-header{position:fixed;transition:height .25s,background-color .25s,box-shadow .25s}
+.site-header.is-scrolled{height:72px;background:#030e1aeb;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 #2c4a6066}
+@media(max-width:800px){.site-header.is-scrolled{height:64px}}
+/* contact page */
+.contact-page{padding-top:150px}
+.contact-page h1{font-family:var(--display);font-size:clamp(40px,4.4vw,66px);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:18px 0 16px}
+.contact-page h1 em{font-style:normal;color:var(--orange)}
+.contact-page .closing-art{display:none}
+.contact-page .closing-grid{align-items:start}

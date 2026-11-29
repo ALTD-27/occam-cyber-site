@@ -37,6 +37,14 @@
     if (cta) fire('occam:cta', { name: cta.dataset.leadCta, href: cta.getAttribute('href') });
   });
 
+  // ---- header stays on screen: solid background once the page has scrolled ----------------------------------------
+  const siteHeader = document.querySelector('.site-header');
+  if (siteHeader) {
+    const onScroll = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   // ---- mobile sticky call to action: after the hero, until the contact section is on screen -------------------
   const sticky = document.querySelector('.sticky-cta');
   const hero = document.querySelector('.hero');
@@ -189,7 +197,7 @@
       const summary = document.createElement('summary');
       summary.textContent = 'Nothing opened?';
       const help = document.createElement('p');
-      help.textContent = `Send the message below to ${form.dataset.fallbackEmail} from any email account.`;
+      help.textContent = `Send the message below to ${form.dataset.fallbackEmail.split(',').join(' and ')} from any email account.`;
       const box = document.createElement('textarea');
       box.readOnly = true; box.rows = 8; box.setAttribute('aria-label', 'Your message');
       const parts = new URL(toMailto(lead)).searchParams;

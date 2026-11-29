@@ -25,7 +25,11 @@ serviceButtons.forEach((button, index) => {
     next.focus(); showService(next);
   });
 });
-if (serviceButtons.length) showService(serviceButtons[0]);
+if (serviceButtons.length) {
+  // links such as /services/#panel-grc open that service's tab
+  const fromHash = location.hash.startsWith('#panel-') && document.querySelector(`.service-choice[data-service="${location.hash.slice(7)}"]`);
+  showService(fromHash || serviceButtons[0]);
+}
 
 const setText = (id, value) => { document.getElementById(id).textContent = value; };
 
